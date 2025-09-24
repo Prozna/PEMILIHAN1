@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAN 4 KOTABUMI - Pemilihan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="logo-title">
+      <img src="images/logo.jpg" alt="Logo" class="logo">
+      <h1>SMAN 4 KOTABUMI</h1>
+    </div>
+    <nav>
+      <a href="index.html">Vote</a>
+      <a href="result.html">Hasil</a>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <section id="candidates">
+      <h2>PILIH KANDIDAT MU</h2>
+      <div class="candidates" id="candidate-list">
+        <!-- Filled by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const candidates = [
+      { id: "c1", name: "Kandidat 1", img: "images/example.jpg", quote: "Education is the key to success." },
+      { id: "c2", name: "Kandidat 2", img: "images/example.jpg", quote: "Together, we achieve more." },
+      { id: "c3", name: "Kandidat 3", img: "images/example.jpg", quote: "Discipline and honesty lead the way." },
+      { id: "c4", name: "Kandidat 4", img: "images/example.jpg", quote: "Your voice, our strength." }
+    ];
+
+    // Load votes from localStorage or initialize
+    let votes = JSON.parse(localStorage.getItem("votes")) || {
+      c1: 0, c2: 0, c3: 0, c4: 0
+    };
+
+    function saveVotes() {
+      localStorage.setItem("votes", JSON.stringify(votes));
+    }
+
+    function renderCandidates() {
+      const container = document.getElementById("candidate-list");
+      container.innerHTML = "";
+      candidates.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "candidate";
+        div.innerHTML = `
+          <img src="${c.img}" alt="${c.name}">
+          <h3>${c.name}</h3>
+          <p style="font-style: italic; color: #555; font-size: 0.9rem;">"${c.quote}"</p>
+          <button onclick="castVote('${c.id}')">Vote</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function castVote(id) {
+  const candidate = candidates.find(c => c.id === id);
+
+  const lastVoteTime = localStorage.getItem("lastVoteTime");
+  const now = Date.now();
+
+  if (lastVoteTime && now - parseInt(lastVoteTime) < 200000) {
+    const secondsLeft = Math.ceil((200000 - (now - parseInt(lastVoteTime))) / 1000);
+    alert(`Mohon tunggu ${secondsLeft} Detik untuk Memilih lagi.`);
+    return;
+  }
+
+  const confirmVote = confirm("Apa kamu yakin akan memilih " + candidate.name + "?");
+
+  if (confirmVote) {
+    votes[id] += 1;
+    saveVotes();
+    localStorage.setItem("lastVoteTime", now.toString()); // Save current time
+    alert("Pilihanmu untuk " + candidate.name + " telah Direkam!");
+  } else {
+    alert("Vote Dibatalkan.");
+  }
+}
+
+    // Initial render
+    renderCandidates();
+  </script>
+
+  <footer class="footer" id="about">
+    <p>&copy; 2025 SMAN 4 KOTABUMI. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

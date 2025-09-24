@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAN 4 KOTABUMI - Pemilihan</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Password Protection -->
+  <script>
+    const password = "SMANKTB"; // change this password as needed
+    const entered = sessionStorage.getItem("resultsAccess");
+
+    if (!entered) {
+      const input = prompt("Enter password to view results:");
+      if (input === password) {
+        sessionStorage.setItem("resultsAccess", "true"); // save for this session
+      } else {
+        alert("Incorrect password. Redirecting to Vote page.");
+        window.location.href = "vote.html";
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .result {
+      margin-bottom: 1.2rem;
+    }
+
+    .bar {
+      height: 20px;
+      background: #e5e7eb;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #4f46e5;
+      text-align: right;
+      color: white;
+      padding-right: 5px;
+      font-size: 0.8rem;
+      line-height: 20px;
+    }
+
+    .reset-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .reset-btn:hover {
+      background: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo-title">
+      <img src="images/logo.jpg" alt="Logo" class="logo">
+      <h1>SMAN 4 KOTABUMI</h1>
+    </div>
+    <nav>
+      <a href="Index.html">Vote</a>
+      <a href="result.html">Hasil</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Akumulasi Pemilihan</h2>
+    <div id="results-list"></div>
+    <button class="reset-btn" onclick="resetVotes()">Reset Votes</button>
+  </div>
+
+  <script>
+    const candidates = [
+      { id: "c1", name: "Kandidat 1" },
+      { id: "c2", name: "Kandidat 2" },
+      { id: "c3", name: "Kandidat 3" },
+      { id: "c4", name: "Kandidat 4" }
+    ];
+
+    // Load votes from localStorage or initialize
+    let votes = JSON.parse(localStorage.getItem("votes")) || {
+      c1: 0, c2: 0, c3: 0, c4: 0
+    };
+
+    function saveVotes() {
+      localStorage.setItem("votes", JSON.stringify(votes));
+    }
+
+    function renderResults() {
+      const results = document.getElementById("results-list");
+      results.innerHTML = "";
+      const totalVotes = Object.values(votes).reduce((a, b) => a + b, 0);
+
+      candidates.forEach(c => {
+        const count = votes[c.id];
+        const percent = totalVotes ? Math.round((count / totalVotes) * 100) : 0;
+
+        const div = document.createElement("div");
+        div.className = "result";
+        div.innerHTML = `
+          <p><strong>${c.name}</strong>: ${count} votes (${percent}%)</p>
+          <div class="bar">
+            <div class="bar-fill" style="width:${percent}%">${percent > 0 ? percent + "%" : ""}</div>
+          </div>
+        `;
+        results.appendChild(div);
+      });
+    }
+
+    function resetVotes() {
+      if (confirm("Are you sure you want to reset all votes?")) {
+        votes = { c1: 0, c2: 0, c3: 0, c4: 0 };
+        saveVotes();
+        renderResults();
+        alert("All votes have been reset.");
+      }
+    }
+
+    // Initial render
+    renderResults();
+  </script>
+
+  <footer class="footer" id="about">
+    <p>&copy; 2025 SMAN 4 KOTABUMI. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

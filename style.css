@@ -1,0 +1,108 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f9fafb;
+  color: #333;
+}
+
+/* Header */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #181647;
+  color: white;
+  padding: 1rem 2rem;
+}
+
+.main-header .logo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.main-header .logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+
+.main-header nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: bold;
+}
+
+.main-header nav a:hover {
+  text-decoration: underline;
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  margin: 4rem auto;
+  padding: 1rem;
+}
+
+/* Candidates Grid */
+.candidates {
+   display: grid;
+  grid-template-columns: repeat(2, 1fr); /* always 2 per row */
+  gap: 5rem;
+}
+
+@media (max-width: 600px) {
+.candidate {
+  background: rgb(58, 87, 129);
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(243, 234, 234, 0.1);
+  transition: transform 0.2s;
+  grid-template-columns: 1fr; /* stack on small screens */
+}
+}
+
+.candidate:hover {
+  transform: translateY(-5px);
+}
+
+.candidate img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.candidate button {
+  margin-top: 1rem;
+  padding: 0.75rem 3rem;
+  background: #4f46e5;
+  border: none;
+  color: white;
+  border-radius: 5rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.candidate button:hover {
+  background: #4338ca;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #181647;
+  margin-top: 2rem;
+  border-top: 1px solid #ddd;
+}
